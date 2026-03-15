@@ -1,0 +1,25 @@
+{
+  "source": "CMS_QUALITY_TEST",
+  "policy_url": "https://www.cms.gov/regulations-and-guidance/guidance/cms-quality-reporting-system",
+  "policy_title": "CMS.gov",
+  "scrape_timestamp": "2026-03-15T06:09:43.516934",
+  "has_changes": false,
+  "change_summary": "No changes detected",
+  "extracted_rules": [
+    {
+      "rule_id": "CMS_QUALITY_TEST_rule_001",
+      "rule_type": "frequency_limit",
+      "description": "New frequency limitation from CMS_QUALITY_TEST",
+      "procedure_code": "36415",
+      "affected_population": "All patients",
+      "action_on_violation": "deny",
+      "severity": "high",
+      "effective_date": "2026-03-15"
+    }
+  ],
+  "affected_claims": 100,
+  "estimated_revenue_loss": 25000.0,
+  "risk_level": "MEDIUM",
+  "analysis_timestamp": "2026-03-15T06:09:44.402905",
+  "pipeline_duration_seconds": 7.649218
+}

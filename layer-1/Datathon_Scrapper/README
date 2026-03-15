@@ -1,0 +1,174 @@
+Policy Scraper Layer
+Purpose
+
+Monitor healthcare insurance policy websites and detect new policy updates or rule changes automatically.
+
+This layer collects policy text from payer websites and identifies newly added policy content that may impact claim validation rules.
+
+The detected changes are passed to the AI Reasoning Layer (RAG + LLM) for rule extraction.
+
+Pipeline
+
+Policy Websites
+↓
+Playwright Web Scraper
+↓
+HTML Parsing (BeautifulSoup)
+↓
+Policy Text Extraction
+↓
+Previous Version Comparison (difflib)
+↓
+Detected Policy Changes
+↓
+Change JSON Output
+
+Supported Policy Sources
+
+The scraper currently monitors policy pages from:
+
+AAFP – Non Covered Services
+
+Horizon BCBS – Urinalysis Evaluation & Management
+
+Anthem – Venipuncture Reimbursement Update
+
+UHC – Certain Tests Phase 3 Dex Z Codes
+
+Aetna – Medical Clinical Policy Bulletins
+
+Johns Hopkins – Reimbursement Policies
+
+
+How It Works
+1. Scrape Policy Page
+
+Playwright loads the insurance policy webpage and retrieves the full HTML content.
+
+2. Extract Policy Text
+
+BeautifulSoup removes irrelevant HTML elements such as:
+
+scripts
+
+styles
+
+navigation
+
+footer
+
+Then extracts readable policy text.
+
+3. Store Snapshot
+
+The current version of the policy text is saved locally inside:
+
+storage/
+
+Example file:
+
+storage/Anthem_venipuncture-reimbursement-update.txt
+4. Detect Changes
+
+The system compares the previous stored version with the newly scraped version using:
+
+difflib.ndiff()
+
+Only newly added lines are captured.
+
+5. Output Detected Changes
+
+If differences are found, the scraper outputs the change information to:
+
+output/changes.json
+Output Schema
+
+Example output:
+
+{
+  "payer": "Anthem",
+  "policy_page": "venipuncture-reimbursement-update",
+  "changed_text": [
+    "CPT 36415 will only be reimbursed once per patient visit",
+    "Additional claims will be denied unless medically necessary"
+  ]
+}
+
+This JSON is consumed by the AI Reasoning Layer, which converts policy text into structured claim rules.
+
+Project Structure
+Datathon/
+│
+├── scrapper.py
+│
+├── storage/
+│   ├── AAFP_non-covered-services.txt
+│   ├── Anthem_venipuncture-reimbursement-update.txt
+│   ├── HorizonBCBS_urinalysis-evaluation-management.txt
+│   ├── UHC_register-certain-tests-phase-3-dex-z-codes.txt
+│   ├── Aetna_medical-clinical-policy-bulletins.txt
+│   └── Hopkins_reimbursement-policies.txt
+│
+└── output/
+    └── changes.json
+How to Run
+Install Dependencies
+pip install playwright beautifulsoup4
+playwright install
+Run Full Scraping Pipeline
+python scrapper.py
+
+The script will:
+
+scrape all configured policy pages
+
+compare them with previous versions
+
+store updates
+
+output detected changes
+
+
+Optional parameters:
+
+--payer
+--page
+
+Example:
+
+python scrapper.py \
+--url https://providernews.anthem.com/new-york/articles/reimbursement-policy-update-laboratory-and-venipuncture-serv-9-18629 \
+--payer Anthem \
+--page venipuncture-policy
+Role in the MedLex System
+
+This scraper is the first layer of the MedLex pipeline.
+
+Full system architecture:
+
+Policy Websites
+↓
+Policy Scraper (This Layer)
+↓
+Change Detection
+↓
+AI Reasoning Layer (RAG + LLM)
+↓
+Rule JSON Extraction
+↓
+Impact Analysis Simulation
+↓
+Financial Risk Dashboard
+
+Key Output for Next Layer
+
+The AI layer receives:
+
+{
+ "payer": "...",
+ "policy_page": "...",
+ "changed_text": "..."
+}
+
+It converts this text into structured claim validation rules.
+

@@ -1,0 +1,25 @@
+{
+  "source": "TEST",
+  "policy_url": "https://www.python.org",
+  "policy_title": "Welcome to Python.org",
+  "scrape_timestamp": "2026-03-15T06:09:14.210619",
+  "has_changes": false,
+  "change_summary": "No changes detected",
+  "extracted_rules": [
+    {
+      "rule_id": "TEST_rule_001",
+      "rule_type": "frequency_limit",
+      "description": "New frequency limitation from TEST",
+      "procedure_code": "36415",
+      "affected_population": "All patients",
+      "action_on_violation": "deny",
+      "severity": "high",
+      "effective_date": "2026-03-15"
+    }
+  ],
+  "affected_claims": 100,
+  "estimated_revenue_loss": 25000.0,
+  "risk_level": "MEDIUM",
+  "analysis_timestamp": "2026-03-15T06:09:17.703705",
+  "pipeline_duration_seconds": 8.667691
+}

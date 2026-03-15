@@ -1,0 +1,98 @@
+# Python environments and cache
+.venv/
+venv/
+env/
+ENV/
+.env
+.pyvenv
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+build/
+.pytest_cache/
+.coverage
+.ipynb_checkpoints/
+
+# Environment and config
+.env
+.env.local
+.env.*.local
+.env*
+.envrc
+*.key
+*.pem
+!.env.example
+
+# Node and frontend
+node_modules/
+dist/
+build/
+pnpm-lock.yaml
+yarn.lock
+package-lock.json
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+logs/
+
+# Data and database files
+data/
+dataset/
+datasets/
+data_*/
+dataset_*/
+output/
+storage/
+chroma_db/
+policy_vectordb/
+*.sqlite
+*.sqlite3
+*.db
+*.mdb
+*.dbf
+*.ldf
+*.mdf
+
+# Large model and data files
+*.h5
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.onnx
+*.model
+*.weights
+*.bin
+*.safetensors
+
+# OS and system files
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+
+# Testing
+test_*.txt
+*_test.txt
+test_output.txt
+
+# Misc generated files
+*.csv.bak
+*.json.bak
+*.txt.bak
